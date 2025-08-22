@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+
+  <!-- Header -->
+  <header class="bg-[#131921] p-4 flex items-center justify-between text-white">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <a href="amazon.jpg">
+        <img src="amazon.jpg" alt="amazon" class="h-10 rounded-l-md rounded-r-md object-cover">
+      </a>
+      <span class="text-xl font-bold">🛒 Shopping Cart</span>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex flex-1 mx-6">
+      <input type="text" placeholder="Search products..." 
+             class="w-full px-3 py-2 rounded-l-md focus:outline-none text-black">
+      <button class="bg-[#febd69] px-4 rounded-r-md text-black font-semibold">Search</button>
+    </div>
+
+    <!-- Cart Link -->
+    <div>
+      <a href="cart.html" class="flex items-center space-x-1 hover:text-[#febd69]">
+        <span class="material-icons">shopping_cart</span>
+        <span class="font-semibold">Cart</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-gray-800 p-3 shadow-md">
+    <div class="flex justify-center space-x-10 text-white font-semibold">
+      <a href="#" class="hover:text-[#febd69]">Laptop</a>
+      <a href="#" class="hover:text-[#febd69]">Headphone</a>
+      <a href="#" class="hover:text-[#febd69]">Smartphone</a>
+      <a href="#" class="hover:text-[#febd69]">Smartwatch</a>
+      <a href="#" class="hover:text-[#febd69]">Electronics</a>
+      <a href="#" class="hover:text-[#febd69]">Backpack</a>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <div class="container mx-auto p-6 grid grid-cols-4 gap-6">
+
+    <!-- Filter Sidebar -->
+    <div class="col-span-1 bg-gray-100 p-4 rounded shadow h-96 overflow-y-auto">
+      <h2 class="text-lg font-semibold mb-4">Filter</h2><hr>
+      <div class="flex flex-col space-y-1 ml-5">
+        <a href="#" onclick="renderProducts('All')" class="text-gray-700 hover:text-[#febd69]">All</a>
+        <a href="#" onclick="renderProducts('Laptop')" class="text-gray-700 hover:text-[#febd69]">Laptop</a>
+        <a href="#" onclick="renderProducts('Headphone')" class="text-gray-700 hover:text-[#febd69]">Headphone</a>
+        <a href="#" onclick="renderProducts('Smartphone')" class="text-gray-700 hover:text-[#febd69]">Smartphone</a>
+        <a href="#" onclick="renderProducts('Smartwatch')" class="text-gray-700 hover:text-[#febd69]">Smartwatch</a>
+        <a href="#" onclick="renderProducts('Electronics')" class="text-gray-700 hover:text-[#febd69]">Electronics</a>
+        <a href="#" onclick="renderProducts('Backpack')" class="text-gray-700 hover:text-[#febd69]">Backpack</a>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="col-span-2">
+      <h2 class="text-xl font-semibold mb-4">Products</h2>
+      <div class="flex justify-end mb-4 space-x-2">
+        <button onclick="setView('list')" class="px-3 py-1 bg-gray-300 rounded hover:bg-gray-400">☰</button>
+        <button onclick="setView('grid')" class="px-3 py-1 bg-gray-300 rounded hover:bg-gray-400">|||</button>
+      </div>
+      <div id="product-list" class="grid grid-cols-2 gap-4">
+        <!-- Products will be inserted here by JS -->
+      </div>
+    </div>
+
+    <!-- Cart Section -->
+    <div class="col-span-1">
+      <h2 class="text-xl font-semibold mb-4">Your Cart</h2>
+      <div id="cart-items" class="space-y-2 bg-white p-4 rounded shadow">
+        <p class="text-gray-500">Cart is empty</p>
+      </div>
+
+      <!-- Promo Code Section -->
+      <div class="mt-4">
+        <input type="text" id="promo-code" placeholder="Enter promo code" 
+               class="w-full px-3 py-2 rounded-l-md border focus:outline-none">
+        <button id="apply-promo" class="w-full mt-2 bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+          Apply Promo Code
+        </button>
+        <p id="promo-message" class="text-red-500 mt-2"></p>
+      </div>
+
+      <div class="mt-4 text-lg font-bold">
+        Total: $<span id="cart-total">0</span>
+      </div>
+      <button id="checkout-btn" class="mt-4 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">
+        Checkout
+      </button>
+    </div>
+
+  </div> <!-- End of container grid -->
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white mt-10 overflow-x-hidden">
+    <div class="container mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- About -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">About</h3>
+        <ul class="space-y-2 text-gray-300">
+          <li><a href="#" class="hover:text-yellow-400">About Us</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Careers</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Press Releases</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Blog</a></li>
+        </ul>
+      </div>
+      <!-- Customer Service -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Customer Service</h3>
+        <ul class="space-y-2 text-gray-300">
+          <li><a href="#" class="hover:text-yellow-400">Contact Us</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Returns</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Shipping</a></li>
+          <li><a href="#" class="hover:text-yellow-400">FAQs</a></li>
+        </ul>
+      </div>
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-gray-300">
+          <li><a href="#" class="hover:text-yellow-400">Laptops</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Smartphones</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Headphones</a></li>
+          <li><a href="#" class="hover:text-yellow-400">Smartwatches</a></li>
+        </ul>
+      </div>
+      <!-- Social Media -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4 text-gray-300">
+          <a href="#" class="hover:text-blue-500"><span class="material-icons">facebook</span></a>
+          <a href="#" class="hover:text-blue-400"><span class="material-icons">twitter</span></a>
+          <a href="#" class="hover:text-pink-500"><span class="material-icons">instagram</span></a>
+          <a href="#" class="hover:text-red-600"><span class="material-icons">youtube</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-700 mt-6 pt-4 text-center text-gray-400 text-sm">
+      &copy; 2025 Shopping Cart. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script/script.js"></script>
+  <script src="script/grid-list.js"></script>
+  <script src="script/promo.js"></script>
+</body>
+</html>
