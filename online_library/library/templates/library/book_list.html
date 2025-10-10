@@ -1,0 +1,42 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+<h2>Books</h2>
+
+<!-- Search & Category Filter Form -->
+<form method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search by title or author">
+
+  <select name="category">
+    <option value="">All Categories</option>
+    {% for category in categories %}
+      <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+        {{ category.name }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Search</button>
+</form>
+
+<!-- Book List -->
+<div class="book-list">
+  {% for book in books %}
+    <div class="book-card">
+      {% if book.cover_image %}
+        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+      {% endif %}
+      <h3><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h3>
+      <p><strong>Author:</strong> {{ book.author }}</p>
+      <p><strong>Category:</strong> {{ book.category.name }}</p>
+      {% if book.average_rating %}
+        <p><strong>Rating:</strong> {{ book.average_rating }}/5</p>
+      {% else %}
+        <p>No ratings yet</p>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>No books found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

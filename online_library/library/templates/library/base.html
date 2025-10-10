@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Online Library</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+      }
+
+      /* Navbar */
+      nav {
+        background-color: #4f46e5;
+        color: white;
+        text-align: center;
+        padding: 1rem 2rem;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      /* Main layout */
+      .main {
+        display: grid;
+        grid-template-columns: 250px 1fr; /* sidebar + content */
+        height: 100%;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        background-color: #f3f4f6;
+        padding: 1rem;
+        border-right: 1px solid #ddd;
+      }
+
+      .sidebar a {
+        display: block;
+        margin-bottom: 1rem;
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .sidebar a:hover {
+        text-decoration: underline;
+      }
+
+      .content {
+        padding: 2rem;
+        overflow-y: auto;
+      }
+
+      /* Messages */
+      .messages {
+        color: green;
+        margin-bottom: 1rem;
+      }
+      .error {
+        color: red;
+        margin-bottom: 1rem;
+      }
+
+      /* Book gallery */
+      .book-list {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(150px, 1fr)
+        ); /* auto grid */
+        gap: 70px;
+      }
+
+      .book-card {
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      .book-card img {
+        width: 150px; /* fixed width */
+        height: 100px; /* fixed height */
+        object-fit: cover; /* crop if necessary, maintain aspect */
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 0.5rem;
+      }
+
+      .book-card h3 {
+        font-size: 1rem;
+        margin: 0.25rem 0;
+      }
+
+      .book-card p {
+        font-size: 0.9rem;
+        color: #555;
+        margin: 0;
+      }
+      /* Footer */
+      footer {
+        background-color: #1f2937; /* dark gray */
+        color: white;
+        text-align: center;
+        padding: 1rem 2rem;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>Online Library</nav>
+
+    <!-- Main Layout -->
+    <div class="main">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        {% if user.is_authenticated %}
+        <p>Hello, <strong>{{ user.username }}</strong></p>
+        <a href="{% url 'logout' %}">Logout</a>
+        {% if user.is_superuser %}
+        <a href="{% url 'add_book' %}">Add New Book</a>
+        {% endif %} {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+      </div>
+
+      <!-- Main Content -->
+      <div class="content">
+        {% if messages %} {% for message in messages %}
+        <p
+          class="{% if message.tags == 'error' %}error{% else %}messages{% endif %}"
+        >
+          {{ message }}
+        </p>
+        {% endfor %} {% endif %} {% block content %}{% endblock %}
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; {{ now|date:"Y" }} Online Library. All rights reserved.
+    </footer>
+  </body>
+</html>

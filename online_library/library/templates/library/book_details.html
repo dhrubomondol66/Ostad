@@ -1,0 +1,61 @@
+{% extends 'library/base.html' %} {% block content %}
+
+<a
+  href="{% url 'book_list' %}"
+  class="inline-block mb-4 px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition"
+>
+  ← Back to Home
+</a>
+
+<h2 class="text-2xl font-bold mb-2">{{ book.title }}</h2>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>Category:</strong> {{ book.category.name }}</p>
+
+{% if book.cover_image %}
+<img
+  src="{{ book.cover_image.url }}"
+  alt="{{ book.title }}"
+  style="height: 100px; width: 150px; object-fit: cover"
+/>
+{% endif %}
+
+<p><strong>Description:</strong> {{ book.description }}</p>
+
+{% if avg_rating %}
+<p><strong>Average Rating:</strong> {{ avg_rating }}/5</p>
+{% else %}
+<p>No ratings yet.</p>
+{% endif %}
+
+<hr class="my-4" />
+
+<h3 class="text-xl font-semibold mb-2">Reviews</h3>
+
+{% if user.is_authenticated %}
+<p>
+  <a href="{% url 'add_review' book.id %}" class="text-blue-600 hover:underline"
+    >Add Review</a
+  >
+</p>
+{% else %}
+<p>
+  <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Login</a> to
+  add a review.
+</p>
+{% endif %} {% if reviews %}
+<div class="space-y-4 mt-2">
+  {% for review in reviews %}
+  <div class="p-2 border rounded">
+    <div class="flex flex-wrap gap-2 items-center">
+      <strong>{{ review.user.username }}</strong>
+      <span>({{ review.rating }}/5):</span>
+      <span>{{ review.comment }}</span>
+    </div>
+    <p class="text-sm text-gray-500 mt-1">Posted on {{ review.created_at }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<p>No reviews yet.</p>
+{% endif %} {% endblock %}
